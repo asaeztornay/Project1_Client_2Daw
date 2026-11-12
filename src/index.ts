@@ -1,5 +1,15 @@
 import { ProductsService } from "./classes/products.service.js";
 import type { Product } from "./interfaces/product.js";
+import { AuthService } from "./classes/auth.service";
+
+const authService = new AuthService();
+
+// --------------- CHECK LOGIN  ---------------
+try {
+    await authService.checkToken();
+} catch {
+    location.href = "login.html";
+}
 
 const productsService = new ProductsService();
 const container = document.getElementById(
@@ -56,4 +66,11 @@ search.addEventListener("input", () => {
         .includes(search.value.toLocaleUpperCase())
   );
   replaceProducts(filteredProducts);
+});
+
+// ----------------- PARTE LOGOUT -----------------
+const logoutNode = document.getElementById("logout") as HTMLLinkElement;
+
+logoutNode.addEventListener("click", async () =>  {
+    await authService.logout();
 });

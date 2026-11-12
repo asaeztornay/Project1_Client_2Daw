@@ -1,6 +1,16 @@
 import { CategoriesService } from "./classes/categories.service.js";
 import { ProductsService } from "./classes/products.service.js";
 import type { ProductPost } from "./interfaces/product.js";
+import { AuthService } from "./classes/auth.service.js";
+
+const authService = new AuthService();
+
+// --------------- CHECK LOGIN  ---------------
+try {
+    await authService.checkToken();
+} catch {
+    location.href = "login.html";
+}
 
 const newProductForm = document.getElementById("newProduct") as HTMLFormElement;
 const imgPreview = document.getElementById("imgPreview") as HTMLImageElement;
@@ -68,3 +78,10 @@ categoriesService.getAll().then((categories) =>
     (newProductForm.category as HTMLSelectElement).append(option);
   })
 );
+
+// ----------------- PARTE LOGOUT -----------------
+const logoutNode = document.getElementById("logout") as HTMLLinkElement;
+
+logoutNode.addEventListener("click", async () =>  {
+    await authService.logout();
+});

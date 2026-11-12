@@ -15,6 +15,10 @@ export class ProductsService {
     return resp.products;
   }
 
+  async get(id: number): Promise<Product> {
+    //por completar
+  }
+
   async post(product: ProductPost): Promise<Product> {
     const resp = await this.#http.post<SingleProductResponse, ProductPost>(
       `${SERVER}/products`,
