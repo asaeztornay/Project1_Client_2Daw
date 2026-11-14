@@ -1,22 +1,23 @@
 import { SERVER } from "../constants.js";
 import type {
-    ProductsResponse,
     SingleProductResponse,
     Product,
     ProductPost
 } from "../interfaces/product.js";
+import type { ProductsResponse } from "../interfaces/responses.js";
 import { Http } from "./http.class.js";
 
 export class ProductsService {
   #http = new Http();
 
-  async getAll(): Promise<Product[]> {
+  async getAll(): Promise<ProductsResponse> {
     const resp = await this.#http.get<ProductsResponse>(`${SERVER}/products`);
-    return resp.products;
+    return resp;
   }
 
-  async get(id: number): Promise<Product> {
-    //por completar
+  async get(params: URLSearchParams): Promise<ProductsResponse> {
+    const resp = await this.#http.get<ProductsResponse>(`${SERVER}/products?${params.toString()}`);
+    return resp;
   }
 
   async post(product: ProductPost): Promise<Product> {

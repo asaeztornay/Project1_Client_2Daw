@@ -6,19 +6,36 @@ import { AuthService } from "./classes/auth.service.js";
 const authService = new AuthService();
 
 // --------------- CHECK LOGIN  ---------------
+// ------------------------------------------------------------------------------------------
 try {
     await authService.checkToken();
 } catch {
     location.href = "login.html";
 }
+// ------------------------------------------------------------------------------------------
 
+// ----------------- PARTE LOGOUT -----------------
+// ------------------------------------------------------------------------------------------
+const logoutNode = document.getElementById("logout") as HTMLLinkElement;
+
+logoutNode.addEventListener("click", async () =>  {
+    await authService.logout();
+});
+// ------------------------------------------------------------------------------------------
+
+// ---------------- VARIABLES ----------------
+// ------------------------------------------------------------------------------------------
 const newProductForm = document.getElementById("newProduct") as HTMLFormElement;
 const imgPreview = document.getElementById("imgPreview") as HTMLImageElement;
-const imageInput = newProductForm.image as HTMLInputElement; 
+const imageInput =  document.getElementById("image") as HTMLInputElement; 
+const categorySelect = document.getElementById("category") as HTMLSelectElement;
 
 const categoriesService = new CategoriesService();
 const productsService = new ProductsService();
+// ------------------------------------------------------------------------------------------
 
+// ---------------- FUNCIONES ----------------
+// ------------------------------------------------------------------------------------------
 function loadImage(event: Event): void {
   const file = (event.target as HTMLInputElement).files?.[0];
   imgPreview.src = "";
@@ -49,6 +66,20 @@ function loadImage(event: Event): void {
   }
 }
 
+function getMessageError(error: unknown, message: string): void {
+  const err = error as { message?: string | string[]};
+    let messageError : string | undefined;
+    if (Array.isArray(err.message)) {
+      messageError = err.message.join("\n");
+    } else {
+      messageError = err.message?.toString();
+    }
+    console.error(error);
+    alert(messageError ?? message);
+}
+// ------------------------------------------------------------------------------------------
+
+
 async function sendForm(event: Event): Promise<void> {
   event.preventDefault();
 
@@ -60,11 +91,16 @@ async function sendForm(event: Event): Promise<void> {
     description: formData.get("description")?.toString().trim() ?? "",
     mainPhoto: imgPreview.src,
     price: +(formData.get("price") ?? 0),
-    category: +(formData.get("category") ?? 0),
+    category: Number(categorySelect?.value),
   };
 
-  await productsService.post(product);
-  location.assign("index.html");
+  try {
+    await productsService.post(product);
+    location.assign("index.html");
+  } catch (error) {
+    getMessageError(error, "No se pudo crear el producto.");
+  }
+  
 }
 
 imageInput.addEventListener("change", loadImage);
@@ -75,13 +111,9 @@ categoriesService.getAll().then((categories) =>
     const option = document.createElement("option");
     option.value = "" + c.id;
     option.append(c.name);
-    (newProductForm.category as HTMLSelectElement).append(option);
+    categorySelect.append(option);
   })
-);
-
-// ----------------- PARTE LOGOUT -----------------
-const logoutNode = document.getElementById("logout") as HTMLLinkElement;
-
-logoutNode.addEventListener("click", async () =>  {
-    await authService.logout();
+).catch((error) => {
+    getMessageError(error, "No se pudo cargar las categorías.");
 });
+
