@@ -5,53 +5,53 @@ import type { User } from "./user";
 type Status = 1 | 2 | 3;
 
 export interface ProductPost {
-    title: string;
-    description: string;
-    price: number;
-    category: number;
-    mainPhoto: string;
+  title: string;
+  description: string;
+  price: number;
+  category: number;
+  mainPhoto: string;
 }
 
-export interface Product extends Omit<ProductPost,'category'> {
-    id: number;
-    category: Category
+export interface Product extends Omit<ProductPost, "category"> {
+  id: number;
+  category: Category;
 }
 
 export interface ProductsResponse {
-    products: Product[];
+  products: Product[];
 }
 
 export interface SingleProductResponse {
-    product: Product;
+  product: Product;
 }
 
 export interface ProductInsert {
-    title: string;
-    description: string;
-    category: number;
-    price: number;
-    mainPhoto: string;
+  title: string;
+  description: string;
+  category: number;
+  price: number;
+  mainPhoto: string;
 }
 
 export interface TransactionRating {
-    sellerRating?: number;
-    buyerRating?: number;
-    sellerComment?: string;
-    buyerComment?: string;
-    dateTransaction?: string;
+  sellerRating?: number;
+  buyerRating?: number;
+  sellerComment?: string;
+  buyerComment?: string;
+  dateTransaction?: string;
 }
 
 export interface Product extends Omit<ProductInsert, "category"> {
-    id: number;
-    category: Category;
-    datePublished: string;
-    status: Status;
-    numVisits: number;
-    owner: User;
-    soldTo?: User;
-    rating?: TransactionRating;
-    photos?: Photo[];
-    distance: number; 
-    mine: boolean;
-    bookmarked: boolean;
+  id: number;
+  category: Category;
+  datePublished: string;
+  status: Status;
+  numVisits: number;
+  owner: User;
+  soldTo?: User;
+  rating?: TransactionRating;
+  photos?: Photo[];
+  distance: number;
+  mine: boolean;
+  bookmarked: boolean;
 }

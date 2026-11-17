@@ -2,15 +2,17 @@ import { CategoriesService } from "./classes/categories.service.js";
 import { ProductsService } from "./classes/products.service.js";
 import type { ProductPost } from "./interfaces/product.js";
 import { AuthService } from "./classes/auth.service.js";
+import { ErrorMessage } from "./classes/errorMessage.service.js";
 
 const authService = new AuthService();
+const errorMessage = new ErrorMessage();
 
 // --------------- CHECK LOGIN  ---------------
 // ------------------------------------------------------------------------------------------
 try {
-    await authService.checkToken();
+  await authService.checkToken();
 } catch {
-    location.href = "login.html";
+  location.href = "login.html";
 }
 // ------------------------------------------------------------------------------------------
 
@@ -18,8 +20,8 @@ try {
 // ------------------------------------------------------------------------------------------
 const logoutNode = document.getElementById("logout") as HTMLLinkElement;
 
-logoutNode.addEventListener("click", async () =>  {
-    await authService.logout();
+logoutNode.addEventListener("click", async () => {
+  await authService.logout();
 });
 // ------------------------------------------------------------------------------------------
 
@@ -27,7 +29,7 @@ logoutNode.addEventListener("click", async () =>  {
 // ------------------------------------------------------------------------------------------
 const newProductForm = document.getElementById("newProduct") as HTMLFormElement;
 const imgPreview = document.getElementById("imgPreview") as HTMLImageElement;
-const imageInput =  document.getElementById("image") as HTMLInputElement; 
+const imageInput = document.getElementById("image") as HTMLInputElement;
 const categorySelect = document.getElementById("category") as HTMLSelectElement;
 
 const categoriesService = new CategoriesService();
@@ -42,15 +44,10 @@ function loadImage(event: Event): void {
   imgPreview.classList.add("d-none");
 
   if (file) {
-    
     if (!file.type.startsWith("image")) {
-      imageInput.setCustomValidity(
-        "File must be an image"
-      );
+      imageInput.setCustomValidity("File must be an image");
     } else if (file.size > 200000) {
-      imageInput.setCustomValidity(
-        "You can't add an image larger than 200KB"
-      );
+      imageInput.setCustomValidity("You can't add an image larger than 200KB");
     } else {
       imageInput.setCustomValidity("");
 
@@ -66,19 +63,7 @@ function loadImage(event: Event): void {
   }
 }
 
-function getMessageError(error: unknown, message: string): void {
-  const err = error as { message?: string | string[]};
-    let messageError : string | undefined;
-    if (Array.isArray(err.message)) {
-      messageError = err.message.join("\n");
-    } else {
-      messageError = err.message?.toString();
-    }
-    console.error(error);
-    alert(messageError ?? message);
-}
 // ------------------------------------------------------------------------------------------
-
 
 async function sendForm(event: Event): Promise<void> {
   event.preventDefault();
@@ -98,22 +83,23 @@ async function sendForm(event: Event): Promise<void> {
     await productsService.post(product);
     location.assign("index.html");
   } catch (error) {
-    getMessageError(error, "No se pudo crear el producto.");
+    errorMessage.show(error, "No se pudo crear el producto.");
   }
-  
 }
 
 imageInput.addEventListener("change", loadImage);
 newProductForm.addEventListener("submit", sendForm);
 
-categoriesService.getAll().then((categories) =>
-  categories.forEach((c) => {
-    const option = document.createElement("option");
-    option.value = "" + c.id;
-    option.append(c.name);
-    categorySelect.append(option);
-  })
-).catch((error) => {
-    getMessageError(error, "No se pudo cargar las categorías.");
-});
-
+categoriesService
+  .getAll()
+  .then(categories =>
+    categories.forEach(c => {
+      const option = document.createElement("option");
+      option.value = "" + c.id;
+      option.append(c.name);
+      categorySelect.append(option);
+    })
+  )
+  .catch(error => {
+    errorMessage.show(error, "No se pudo cargar las categorías.");
+  });
