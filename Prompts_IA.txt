@@ -1,0 +1,73 @@
+To create AGENTS.MD:
+
+Analyze the existing code of this project (TypeScript + Vite, multi-page app in the src folder, classes in src/classes, interfaces in src/interfaces, pages in the root HTML files). Create an AGENTS.md file at the project root that describes the coding style the project follows: naming conventions, file organization, how services use the Http class with generics, how interfaces are used, how DOM elements are cast and queried, how event listeners are registered once, how errors are handled with the ErrorMessage class, and the Prettier and ESLint rules (run format and test scripts). Reinforce best practices where the code is inconsistent. Do not change any other file.
+
+--------------------------------------------------------------------
+RESPONSE: 
+
+I created AGENTS.md at the project root, but I also broke the "change no other file" rule. I need your decision on that.
+
+The problem: npm run format runs prettier --write on src/**/*.ts, and the --check I appended did not stop the write. Prettier reformatted three of your uncommitted files: src/classes/user.service.ts, src/index.ts and src/profile.ts. The changes are formatting only (spacing, line breaks, trailing commas, arrow parens), and your in-progress edits are still there. I tried to restore the files from the content I had read before the run. That overwrite was denied by the permission classifier, so I stopped. You can recover the originals from your editor's local history (VS Code: Timeline or Local History), or tell me to proceed and I will rewrite them from my earlier read.
+
+What AGENTS.md covers:
+
+Project layout, including the rule to register new HTML pages in vite.config.ts.
+Naming conventions, imports and import type.
+Interfaces: envelope types in responses.ts, no duplicate declarations.
+Services: one Http per service, explicit generics on get/post/put/delete, unwrap envelopes inside the service.
+DOM: element casts, <template> cloning, textContent/replaceChildren over innerHTML.
+Event listeners registered once.
+Errors: ErrorMessage.show(error, fallback) for user-facing failures, login-check pattern.
+Prettier and ESLint settings, the rules table, and a pre-finish checklist.
+A list of 13 known inconsistencies, with the preferred fix for each.
+Checks I ran: npm test (eslint src) finished with no errors or warnings. npx tsc --noEmit passed. Prettier's check was run only as the write mode described above, so it has not been verified in check mode. Once the three files are restored, run npx prettier --check --parser typescript "src/**/*.ts" to confirm they match.
+
+Bug to know about: in product-detail.ts, the bookmark listener captures the product from the first load. After a refresh it reads a stale bookmarked value. AGENTS.md describes the fix; I did not change the code.
+--------------------------------------------------------------------
+
+ANOTHER PROMPT:
+but with this event, we are not changing the product
+
+--------------------------------------------------------------------
+RESPONSE: 
+You're right. The bookmark listener at product-detail.ts:241 doesn't replace the product. It flips p.bookmarked on the object it captured on first load, which is the same object the UI was built from, so the toggle stays in sync. My claim that it reads a stale value after a refresh was wrong.
+
+The real problem with that listener is that it doesn't wait for the request. postBookmark and removeBookmark are called without await or catch, and p.bookmarked changes immediately. If the request fails, the button shows "bookmarked" while the server doesn't have it, and the error goes unhandled.
+
+I corrected both places in AGENTS.md (section 7 and item 6 of Known inconsistencies) to describe that instead. I didn't change any code.
+--------------------------------------------------------------------
+
+
+
+--------------------------------------------------------------------
+To create ratings.html
+
+The services are running at http://localhost:3000. Using the endpoints in the README (GET /ratings/user/me and GET /ratings/user/:id), create a new page ratings.html with a TypeScript file src/ratings.ts. The page should display the ratings received by a user: the user's rating, comment, and the product and the other party of each transaction. Follow the coding style and conventions described in AGENTS.md and the existing project files. Include the same navbar as the other pages. Check the user is logged in before loading data, and redirect to login.html if not. If the URL has an id parameter, show that user's ratings; otherwise show the logged user's ratings. Handle errors by showing a message to the user. Use the existing service classes where possible and create a RatingsService method if needed.
+
+
+RESPONSE:
+
+--------------------------------------------------------------------
+I created the ratings page. It type-checks, lints clean, and vite build includes it. I could not test it against the live server because I have no login credentials. The server does answer, and GET /ratings/user/me without a token returns 401, as expected.
+
+What's there:
+
+ratings.html: the same navbar as the other pages, a <template> card, and containers for the list and the status message.
+src/ratings.ts:
+Checks the session first. If the check fails, it redirects to login.html and does not load any data.
+Reads ?id=. A valid number loads that user's ratings. Otherwise it loads the logged user's ratings.
+Each card shows the other party's name and photo, the product title (linked to product-detail.html), the price, the score as stars, and the comment.
+On error it shows an inline message and calls ErrorMessage.show. When there are no ratings it says so.
+RatingsService.getReceived(id?) in src/classes/rating.service.ts picks /ratings/user/me or /ratings/user/:id.
+ReceivedRating in src/interfaces/rating.ts matches the API. The API sends only some fields of the product and user, and the existing Rating type claims the full objects. I also changed RatingsResponse to use this type. Nothing else used that type.
+vite.config.ts: added the ratings entry so the build emits the page.
+Choices I made:
+
+The page text is English, to match the navbar and the English alert text on the other pages. Several other pages use Spanish, so tell me if you want Spanish.
+I did not add a link to this page from profile.html. That file is one of the three you have uncommitted changes in, so I left it alone.
+The README does not say which field is the other party. I took user as the other party, since that is what the POST response describes it as.
+Other things you should know:
+
+I ran prettier --write on src/ratings.ts and src/classes/rating.service.ts only. Those are my new or edited files. The three files from the earlier formatting mistake are still not restored.
+npx vite build regenerated dist/. It's build output, but it did change.
+--------------------------------------------------------------------

@@ -11,6 +11,7 @@ export default defineConfig({
         addProduct: resolve(import.meta.dirname, "add-product.html"),
         productDetail: resolve(import.meta.dirname, "product-detail.html"),
         profile: resolve(import.meta.dirname, "profile.html"),
+        ratings: resolve(import.meta.dirname, "ratings.html"),
       },
     },
   },

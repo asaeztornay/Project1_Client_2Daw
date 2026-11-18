@@ -1,6 +1,6 @@
 import type { Category } from "./category";
 import type { Product } from "./product";
-import type { Rating } from "./rating";
+import type { Rating, ReceivedRating } from "./rating";
 import type { User } from "./user";
 
 export interface CategoriesResponse {
@@ -35,7 +35,7 @@ export interface PhotoResponse {
 }
 
 export interface RatingsResponse {
-  ratings: Rating[];
+  ratings: ReceivedRating[];
 }
 
 export interface SingleRatingResponse {

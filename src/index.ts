@@ -92,7 +92,8 @@ function addElement(product: Product): void {
     .querySelector(".rounded-circle")
     ?.setAttribute("src", product.owner.photo); //avatar img
   card.querySelector(".name")?.append(product.owner.name); //name saler
-  if (product.mine) { //Si es mio, voy al enlace de profile
+  if (product.mine) {
+    //Si es mio, voy al enlace de profile
     card
       .querySelector(".avatar-link")
       ?.setAttribute("href", `profile.html?id=${product.owner.id}`); //link avatar

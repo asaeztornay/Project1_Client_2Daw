@@ -34,13 +34,25 @@ const profileInfo = document.getElementById("profileInfo") as HTMLDivElement;
 const profileForm = document.getElementById("profileForm") as HTMLDivElement;
 const passwordForm = document.getElementById("passwordForm") as HTMLDivElement;
 
-const btnEditProfile = document.getElementById("editProfile") as HTMLButtonElement;
-const btnEditPassword = document.getElementById("editPassword") as HTMLButtonElement;
+const btnEditProfile = document.getElementById(
+  "editProfile"
+) as HTMLButtonElement;
+const btnEditPassword = document.getElementById(
+  "editPassword"
+) as HTMLButtonElement;
 const btnEditPhoto = photoInput.parentElement as HTMLLabelElement;
-const btnCancelProfile = document.getElementById("cancelEditProfile") as HTMLButtonElement;
-const btnCancelPassword = document.getElementById("cancelEditPassword") as HTMLButtonElement;
-const btnConfirmProfile = document.querySelector("#profileForm .btn-primary") as HTMLButtonElement;
-const btnConfirmPassword = document.querySelector("#passwordForm .btn-primary") as HTMLButtonElement;
+const btnCancelProfile = document.getElementById(
+  "cancelEditProfile"
+) as HTMLButtonElement;
+const btnCancelPassword = document.getElementById(
+  "cancelEditPassword"
+) as HTMLButtonElement;
+const btnConfirmProfile = document.querySelector(
+  "#profileForm .btn-primary"
+) as HTMLButtonElement;
+const btnConfirmPassword = document.querySelector(
+  "#passwordForm .btn-primary"
+) as HTMLButtonElement;
 
 const emailInput = document.getElementById("emailForm") as HTMLInputElement;
 const nameInput = document.getElementById("nameForm") as HTMLInputElement;
@@ -50,27 +62,29 @@ const password2Input = document.getElementById("password2") as HTMLInputElement;
 const linkSelling = document.getElementById("linkSelling") as HTMLAnchorElement;
 const linkSold = document.getElementById("linkSold") as HTMLAnchorElement;
 const linkBought = document.getElementById("linkBought") as HTMLAnchorElement;
-const linkFavorites = document.getElementById("linkFavorites") as HTMLAnchorElement;
+const linkFavorites = document.getElementById(
+  "linkFavorites"
+) as HTMLAnchorElement;
 
 const urlParams = new URLSearchParams(location.search);
 const idUser = urlParams.get("id");
-let idOrder : number;
-let user : User;
+let idOrder: number;
+let user: User;
 
 // ------------------------------------------------------------------------------------------
 
 // ---------------- EVENTOS ----------------
-btnEditProfile.addEventListener("click", () => { 
+btnEditProfile.addEventListener("click", () => {
   profileInfo.classList.add("d-none");
   profileForm.classList.remove("d-none");
 });
 
-btnCancelProfile.addEventListener("click", () => { 
+btnCancelProfile.addEventListener("click", () => {
   profileInfo.classList.remove("d-none");
   profileForm.classList.add("d-none");
 });
 
-btnConfirmProfile.addEventListener("click", async (e) => { 
+btnConfirmProfile.addEventListener("click", async e => {
   e.preventDefault();
   try {
     await userService.saveProfile(nameInput.value, emailInput.value);
@@ -83,17 +97,17 @@ btnConfirmProfile.addEventListener("click", async (e) => {
   }
 });
 
-btnEditPassword.addEventListener("click", () => { 
+btnEditPassword.addEventListener("click", () => {
   profileInfo.classList.add("d-none");
   passwordForm.classList.remove("d-none");
 });
 
-btnCancelPassword.addEventListener("click", () => { 
+btnCancelPassword.addEventListener("click", () => {
   profileInfo.classList.remove("d-none");
   passwordForm.classList.add("d-none");
 });
 
-btnConfirmPassword.addEventListener("click", async (e) => { 
+btnConfirmPassword.addEventListener("click", async e => {
   e.preventDefault();
 
   if (passwordInput.value !== password2Input.value) {
@@ -108,16 +122,12 @@ btnConfirmPassword.addEventListener("click", async (e) => {
       errorMessage.show(error, "No se pudo completar el cambio al Usuario.");
     }
   }
-
-  
 });
 
 photoInput.addEventListener("change", () => {
-
   if (photoInput.value === "") {
     alert("NO HAS INTRODUCIDO NINGUNA FOTO");
   } else {
-
     const file = photoInput.files?.[0];
 
     if (file) {
@@ -134,18 +144,21 @@ photoInput.addEventListener("change", () => {
             img.src = await userService.savePhoto(imgBase64);
             alert("Se cambio la Foto del usuario");
           } catch (error) {
-            errorMessage.show(error, "No se pudo completar el cambio al Usuario.");
+            errorMessage.show(
+              error,
+              "No se pudo completar el cambio al Usuario."
+            );
           }
         });
-      }    
-    }    
+      }
+    }
   }
 });
 
 // ------------------------------------------------------------------------------------------
 // ---------------- FUCIONES ----------------
 
-function rellenar(): void{
+function rellenar(): void {
   img.src = user.photo;
   nameTitle.replaceChildren(user.name);
   emailTitle.replaceChildren(user.email);
@@ -165,7 +178,7 @@ function rellenar(): void{
 
 async function peticionServer(): Promise<void> {
   if (idUser === null || idUser == "" || isNaN(Number(idUser))) {
-    idOrder  = await userService.getProfileId();
+    idOrder = await userService.getProfileId();
   } else {
     idOrder = Number(idUser);
   }
@@ -174,9 +187,9 @@ async function peticionServer(): Promise<void> {
     user = (await userService.getProfile(idOrder)).user;
     rellenar();
     console.log(user);
-  } catch(error) {
+  } catch (error) {
     errorMessage.show(error, "No se pudo completa la peticion de Usuario.");
-  }  
+  }
 }
 
 peticionServer();

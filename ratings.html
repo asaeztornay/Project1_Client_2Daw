@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Ratings | SanviPop</title>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="src/ratings.ts"></script>
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand navbar-dark bg-dark">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index.html">SanviPop</a>
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="add-product.html">New product</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="profile.html">My profile</a>
+          </li>
+        </ul>
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" href="#" id="logout">Logout</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="container mt-4">
+      <h4>Ratings received</h4>
+      <p class="text-muted" id="ratingsInfo"></p>
+      <div class="row g-3" id="ratingsContainer"></div>
+    </div>
+
+    <template id="ratingTemplate">
+      <div class="col-12 col-md-6 rating-card">
+        <div class="card h-100">
+          <div class="card-body">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <img class="rounded-circle rating-photo" width="48" height="48" alt="" />
+              <div class="flex-grow-1">
+                <div class="fw-bold rating-user"></div>
+                <a class="small rating-product" href="#"></a>
+                <span class="small text-muted ms-2 rating-price"></span>
+              </div>
+            </div>
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span class="rating-stars"></span>
+              <span class="small text-muted rating-score"></span>
+            </div>
+            <p class="card-text mb-0 rating-comment"></p>
+          </div>
+        </div>
+      </div>
+    </template>
+  </body>
+</html>
