@@ -91,13 +91,15 @@ function addElement(product: Product): void {
   card
     .querySelector(".rounded-circle")
     ?.setAttribute("src", product.owner.photo); //avatar img
-  card
-    .querySelector(".rounded-circle")
-    ?.setAttribute("href", `profile.html?id=${product.owner.id}`); //link avatar
   card.querySelector(".name")?.append(product.owner.name); //name saler
-  card
-    .querySelector(".name")
-    ?.setAttribute("href", `profile.html?id=${product.owner.id}`); //link saler name
+  if (product.mine) { //Si es mio, voy al enlace de profile
+    card
+      .querySelector(".avatar-link")
+      ?.setAttribute("href", `profile.html?id=${product.owner.id}`); //link avatar
+    card
+      .querySelector(".name")
+      ?.setAttribute("href", `profile.html?id=${product.owner.id}`); //link saler name
+  }
   card.querySelector(".card-footer small.text-muted")?.append(formattedDate); //date published
 
   card.querySelector(".views")?.append(product.numVisits.toString()); //num views
